@@ -3,8 +3,10 @@ package com.zeroui.kit.components
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.DecayAnimationSpec
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
@@ -18,7 +20,10 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
@@ -156,6 +161,7 @@ fun rememberTopBarScrollBehavior(): TopBarScroll {
  * Top app bar; uses a single-line layout for the compact style or an empty title.
  * [color] overrides the container color; unspecified uses the surface of the active style.
  * [backdrop] is the page under the bar, sampled by the HyperOS 4 glass bar.
+ * [onTap] runs for taps on the bar outside [navigationIcon], [actions] and [bottomContent].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -170,8 +176,28 @@ fun TopAppBar(
     scrollBehavior: TopBarScroll? = null,
     titlePadding: Dp = MiuixTopAppBarDefaults.TitlePadding,
     backdrop: BlurBackdrop? = null,
+    onTap: (() -> Unit)? = null,
     bottomContent: @Composable () -> Unit = {},
 ) {
+    if (onTap != null) {
+        val taps = remember { TopBarTaps() }
+        val currentOnTap by rememberUpdatedState(onTap)
+        val bar = remember(taps) { taps.bar { currentOnTap() } }
+        TopAppBar(
+            title = title,
+            modifier = modifier.then(bar),
+            color = color,
+            largeTitle = largeTitle,
+            subtitle = subtitle,
+            navigationIcon = { Box(taps.navigationIcon) { navigationIcon() } },
+            actions = { Row(taps.actions, verticalAlignment = Alignment.CenterVertically, content = actions) },
+            scrollBehavior = scrollBehavior,
+            titlePadding = titlePadding,
+            backdrop = backdrop,
+            bottomContent = { Box(taps.bottomContent) { bottomContent() } },
+        )
+        return
+    }
     val containerColor = color.takeIf { it != Color.Unspecified }
     val compact = LocalTopBarStyle.current == TopBarStyle.Compact || (title.isEmpty() && largeTitle.isEmpty())
     if (isHyperGlass()) {

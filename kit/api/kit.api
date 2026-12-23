@@ -193,7 +193,7 @@ public final class com.zeroui.kit.components.RoundedIconsKt {
 public final class com.zeroui.kit.components.ScaffoldKt {
   public static final void Scaffold-7S2CLWI(androidx.compose.ui.Modifier, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, int, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, int, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, long, androidx.compose.foundation.layout.WindowInsets, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.PaddingValues, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int, int);
   public static final com.zeroui.kit.components.TopBarScroll rememberTopBarScrollBehavior(androidx.compose.runtime.Composer, int);
-  public static final void TopAppBar-Y28bFPM(java.lang.String, androidx.compose.ui.Modifier, long, java.lang.String, java.lang.String, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.RowScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, com.zeroui.kit.components.TopBarScroll, float, com.zeroui.kit.glass.BlurBackdrop, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int, int);
+  public static final void TopAppBar-3rbfB_c(java.lang.String, androidx.compose.ui.Modifier, long, java.lang.String, java.lang.String, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.RowScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, com.zeroui.kit.components.TopBarScroll, float, com.zeroui.kit.glass.BlurBackdrop, kotlin.jvm.functions.Function0<kotlin.Unit>, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int, int);
 }
 public final class com.zeroui.kit.components.SearchFieldKt {
   public static final void SearchField(androidx.compose.foundation.text.input.TextFieldState, java.lang.String, kotlin.jvm.functions.Function1<? super java.lang.String, kotlin.Unit>, androidx.compose.ui.Modifier, androidx.compose.ui.focus.FocusRequester, androidx.compose.runtime.Composer, int, int);
@@ -288,6 +288,8 @@ public final class com.zeroui.kit.components.TopBarScroll {
   public final androidx.compose.ui.input.nestedscroll.NestedScrollConnection getNestedScrollConnection();
   public final void expand();
 }
+public final class com.zeroui.kit.components.TopBarTapsKt {
+}
 public final class com.zeroui.kit.components.WindowCloser {
   public static final int $stable;
   public final void close(kotlin.jvm.functions.Function0<kotlin.Unit>);
@@ -373,7 +375,7 @@ public final class com.zeroui.kit.glass.LiquidBackdrop {
 public final class com.zeroui.kit.glass.LiquidBottomTabsKt {
   public static final androidx.compose.runtime.ProvidableCompositionLocal<kotlin.jvm.functions.Function0<java.lang.Float>> getLocalLiquidBottomTabScale();
   public static final androidx.compose.runtime.ProvidableCompositionLocal<java.lang.Boolean> getLocalLiquidBottomTabActive();
-  public static final void LiquidBottomTabs-IJfv_Tk(kotlin.jvm.functions.Function0<java.lang.Integer>, kotlin.jvm.functions.Function1<? super java.lang.Integer, kotlin.Unit>, com.zeroui.kit.glass.LiquidBackdrop, int, androidx.compose.ui.Modifier, float, long, float, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.RowScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
+  public static final void LiquidBottomTabs-wK_Y8yA(kotlin.jvm.functions.Function0<java.lang.Integer>, kotlin.jvm.functions.Function1<? super java.lang.Integer, kotlin.Unit>, com.zeroui.kit.glass.LiquidBackdrop, int, androidx.compose.ui.Modifier, float, long, float, kotlin.jvm.functions.Function1<? super java.lang.Integer, kotlin.Unit>, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.RowScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
   public static final void LiquidBottomTab(androidx.compose.foundation.layout.RowScope, kotlin.jvm.functions.Function0<kotlin.Unit>, androidx.compose.ui.Modifier, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.ColumnScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
 }
 public final class com.zeroui.kit.glass.LiquidButtonKt {
@@ -396,7 +398,7 @@ public final class com.zeroui.kit.glass.LiquidPopupKt {
 public final class com.zeroui.kit.glass.LiquidPressKt {
 }
 public final class com.zeroui.kit.glass.LiquidRailTabsKt {
-  public static final void LiquidRailTabs-IJfv_Tk(kotlin.jvm.functions.Function0<java.lang.Integer>, kotlin.jvm.functions.Function1<? super java.lang.Integer, kotlin.Unit>, com.zeroui.kit.glass.LiquidBackdrop, int, androidx.compose.ui.Modifier, float, long, float, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.ColumnScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
+  public static final void LiquidRailTabs-wK_Y8yA(kotlin.jvm.functions.Function0<java.lang.Integer>, kotlin.jvm.functions.Function1<? super java.lang.Integer, kotlin.Unit>, com.zeroui.kit.glass.LiquidBackdrop, int, androidx.compose.ui.Modifier, float, long, float, kotlin.jvm.functions.Function1<? super java.lang.Integer, kotlin.Unit>, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.ColumnScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
   public static final void LiquidRailTab(androidx.compose.foundation.layout.ColumnScope, kotlin.jvm.functions.Function0<kotlin.Unit>, androidx.compose.ui.Modifier, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.ColumnScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
 }
 public final class com.zeroui.kit.glass.LiquidSegmentedKt {
@@ -432,6 +434,8 @@ public final class com.zeroui.kit.glass.PanelMaterial extends java.lang.Enum<com
   public static kotlin.enums.EnumEntries<com.zeroui.kit.glass.PanelMaterial> getEntries();
 }
 public final class com.zeroui.kit.glass.ProgressiveTopKt {
+}
+public final class com.zeroui.kit.glass.TabReselectKt {
 }
 public final class com.zeroui.kit.motion.RevealKt {
   public static final void Reveal(boolean, androidx.compose.ui.Modifier, kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.ColumnScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);

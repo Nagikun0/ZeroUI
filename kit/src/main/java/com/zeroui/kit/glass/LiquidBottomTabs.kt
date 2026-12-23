@@ -69,6 +69,7 @@ internal val LocalLiquidBottomTabScale = staticCompositionLocalOf { { 1f } }
 
 val LocalLiquidBottomTabActive = staticCompositionLocalOf { false }
 
+/** Liquid Glass tab bar with a draggable highlight; [onTabReselected] receives taps on the tab that is already selected. */
 @Composable
 fun LiquidBottomTabs(
     selectedTabIndex: () -> Int,
@@ -80,6 +81,7 @@ fun LiquidBottomTabs(
 
     activeColor: Color = Color.Unspecified,
     intensity: Float = 1f,
+    onTabReselected: (index: Int) -> Unit = {},
     content: @Composable RowScope.() -> Unit
 ) {
     val isLight = !LocalIsDark.current
@@ -88,7 +90,10 @@ fun LiquidBottomTabs(
 
     val tabsBackdrop = rememberLayerBackdrop()
 
-    BoxWithConstraints(modifier, contentAlignment = Alignment.CenterStart) {
+    BoxWithConstraints(
+        modifier.tabReselect(tabsCount, selectedTabIndex, onTabReselected),
+        contentAlignment = Alignment.CenterStart,
+    ) {
         val density = LocalDensity.current
         val tabWidth = with(density) { (constraints.maxWidth.toFloat() - 8f.dp.toPx()) / tabsCount }
 

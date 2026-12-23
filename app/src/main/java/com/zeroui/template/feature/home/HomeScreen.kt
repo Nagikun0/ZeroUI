@@ -5,7 +5,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,7 +35,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -167,9 +165,6 @@ fun HomeScreen(
             topBar = {
                 BlurredTopBar(topBarBackdrop, scrollBehavior) {
                     TopAppBar(
-                        modifier = Modifier.pointerInput(scrollBehavior) {
-                            detectTapGestures { scope.launch { scrollToTop() } }
-                        },
                         color = topBarColor(topBarBackdrop),
                         title = if (editing) {
                             stringResource(R.string.home_edit_title)
@@ -178,6 +173,7 @@ fun HomeScreen(
                         },
                         scrollBehavior = scrollBehavior,
                         backdrop = topBarBackdrop,
+                        onTap = { scope.launch { scrollToTop() } },
                         actions = {
                             AnimatedContent(
                                 targetState = editing,

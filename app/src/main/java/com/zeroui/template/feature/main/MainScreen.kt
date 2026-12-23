@@ -229,7 +229,7 @@ fun MainScreen(
     }
 
     val material = isMaterial()
-    val background = if (material) Material.colorScheme.surfaceContainer else MiuixTheme.colorScheme.background
+    val background = if (material) Material.colorScheme.surfaceContainer else MiuixTheme.colorScheme.surface
 
     val tabs: @Composable (bottomPadding: Dp) -> Unit = { padding ->
         HorizontalPager(
@@ -426,6 +426,7 @@ fun MainScreen(
                             modifier = Modifier.height(tabHeight * visibleTabs.size + 8.dp),
                             railWidth = LiquidRailWidth,
                             intensity = intensity,
+                            onTabReselected = selectTab,
                         ) {
                             visibleTabs.forEach { entry ->
                                 LiquidRailTab(onClick = { selectTab(visibleTabs.indexOf(entry)) }) {
@@ -467,6 +468,7 @@ fun MainScreen(
                             modifier = Modifier.width(liquidWidth),
                             barHeight = CapsuleBarHeight,
                             intensity = intensity,
+                            onTabReselected = selectTab,
                         ) {
                             visibleTabs.forEach { entry ->
                                 LiquidBottomTab(onClick = { selectTab(visibleTabs.indexOf(entry)) }) {

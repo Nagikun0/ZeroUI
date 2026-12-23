@@ -17,8 +17,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -91,17 +89,19 @@ fun ZeroPageFrame(
             BlurredTopBar(backdrop, scrollBehavior) {
                 TopAppBar(
                     title = title,
-                    modifier = if (onScrollToTop == null) Modifier else Modifier.pointerInput(Unit) {
-                        detectTapGestures {
-                            scrollBehavior.expand()
-                            tapScope.launch { scrollToTop?.invoke() }
-                        }
-                    },
                     color = topBarColor(backdrop),
                     navigationIcon = { if (onBack != null) BackButton(onBack) },
                     actions = actions,
                     scrollBehavior = scrollBehavior,
                     backdrop = backdrop,
+                    onTap = if (onScrollToTop == null) {
+                        null
+                    } else {
+                        {
+                            scrollBehavior.expand()
+                            tapScope.launch { scrollToTop?.invoke() }
+                        }
+                    },
                     bottomContent = topBarBottom,
                 )
             }

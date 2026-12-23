@@ -61,7 +61,7 @@ import com.zeroui.kit.theme.ZeroTheme
 
 /**
  * Vertical Liquid Glass tab rail with the glass, lens and drag behavior of [LiquidBottomTabs], laid out top to bottom.
- * [modifier] sets the rail height; [railWidth] is its width.
+ * [modifier] sets the rail height; [railWidth] is its width; [onTabReselected] receives taps on the tab that is already selected.
  */
 @Composable
 fun LiquidRailTabs(
@@ -73,6 +73,7 @@ fun LiquidRailTabs(
     railWidth: Dp = 64.dp,
     activeColor: Color = Color.Unspecified,
     intensity: Float = 1f,
+    onTabReselected: (index: Int) -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val isLight = !LocalIsDark.current
@@ -81,7 +82,10 @@ fun LiquidRailTabs(
 
     val tabsBackdrop = rememberLayerBackdrop()
 
-    BoxWithConstraints(modifier.width(railWidth), contentAlignment = Alignment.TopCenter) {
+    BoxWithConstraints(
+        modifier.width(railWidth).tabReselect(tabsCount, selectedTabIndex, onTabReselected, vertical = true),
+        contentAlignment = Alignment.TopCenter,
+    ) {
         val density = LocalDensity.current
         val tabHeight = with(density) { (constraints.maxHeight.toFloat() - 8f.dp.toPx()) / tabsCount }
 
