@@ -16,6 +16,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.navigationevent.NavigationEvent
 import androidx.navigationevent.NavigationEventDispatcher
@@ -108,9 +110,23 @@ inline fun <reified T : NavKey> NavEntryBuilder.page(
 ) {
     entry<T> { key ->
         PlainBackHandler(controller, key)
-        content(key)
+        Box(Modifier.blockTouches(key !in controller.backStack)) { content(key) }
     }
 }
+
+/**
+ * Swallows touches on the whole subtree while [blocked].
+ * A page that already left the stack is still on screen during its exit transition;
+ * a tap on it would push its parent chain, and so the page itself, back onto the stack.
+ */
+fun Modifier.blockTouches(blocked: Boolean): Modifier =
+    if (!blocked) this else pointerInput(Unit) {
+        awaitPointerEventScope {
+            while (true) {
+                awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+            }
+        }
+    }
 
 /**
  * Shows [placeholder] until the page's enter transition settles, then keeps [content].

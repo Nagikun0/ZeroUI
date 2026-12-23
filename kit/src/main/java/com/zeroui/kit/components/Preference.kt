@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import com.zeroui.kit.glass.LiquidToggle
 import com.zeroui.kit.glass.LocalLiquidIntensity
 import com.zeroui.kit.glass.LocalOverlayBackdrop
+import com.zeroui.kit.glass.LocalOverlayHost
+import com.zeroui.kit.glass.LocalOverlayLiquid
 import com.zeroui.kit.glass.isHyperGlass
 import com.zeroui.kit.glass.isLiquidEnabled
 import com.zeroui.kit.theme.ListDensity
@@ -52,6 +54,7 @@ import top.yukonga.miuix.kmp.basic.BasicComponent as MiuixBasicComponent
 import top.yukonga.miuix.kmp.preference.ArrowPreference as MiuixArrowPreference
 import top.yukonga.miuix.kmp.preference.OverlayDropdownPreference as MiuixDropdownPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference as MiuixSwitchPreference
+import top.yukonga.miuix.kmp.preference.WindowDropdownPreference as MiuixWindowDropdownPreference
 
 private const val DisabledAlpha = 0.38f
 
@@ -347,6 +350,20 @@ fun DropdownPreference(
     insideMargin: PaddingValues = rowMargin(),
     enabled: Boolean = true,
 ) {
+    if (!isMaterial() && LocalMiuixWindow.current) {
+        MiuixWindowDropdownPreference(
+            items = items,
+            selectedIndex = selectedIndex,
+            title = title,
+            modifier = modifier,
+            summary = summary,
+            startAction = startAction,
+            insideMargin = insideMargin,
+            enabled = enabled,
+            onSelectedIndexChange = onSelectedIndexChange,
+        )
+        return
+    }
     if (isHyperGlass()) {
         GlassDropdownPreference(
             onSelectedIndexChange = onSelectedIndexChange,
@@ -359,6 +376,20 @@ fun DropdownPreference(
             summary = summary,
             startAction = startAction,
             insideMargin = insideMargin,
+        )
+        return
+    }
+    if (!isMaterial() && LocalOverlayLiquid.current != null && LocalOverlayHost.current) {
+        LiquidDropdownPreference(
+            items = items,
+            selectedIndex = selectedIndex,
+            onSelectedIndexChange = onSelectedIndexChange,
+            title = title,
+            modifier = modifier,
+            summary = summary,
+            startAction = startAction,
+            insideMargin = insideMargin,
+            enabled = enabled,
         )
         return
     }

@@ -17,7 +17,7 @@ Shared components go in `:kit`. Components that belong to one feature go in that
 | `theme` | `ZeroTheme`, `ThemeSettings`, semantic colors and typography |
 | `components` | Text, buttons, cards, list rows, inputs, windows, pages, icons and drag reordering |
 | `navigation` | `ZeroNavHost`, `page`, `pushUnique`, `DeferUntilSettled` |
-| `motion` | Transitions and reduced motion |
+| `motion` | Transitions, reveal and fade helpers, reduced motion |
 | `glass` | Blur, Liquid Glass controls, HyperOS 4 glass (`OverlayHost`, navigation bar and rail) and page backgrounds |
 | `effect` | Flowing background and ripple shaders |
 

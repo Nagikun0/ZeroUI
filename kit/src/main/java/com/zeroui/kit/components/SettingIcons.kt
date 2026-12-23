@@ -12,6 +12,8 @@ import top.yukonga.miuix.kmp.icon.symbol.GridView
 import top.yukonga.miuix.kmp.icon.symbol.Hide
 import top.yukonga.miuix.kmp.icon.symbol.Image
 import top.yukonga.miuix.kmp.icon.symbol.Import
+import top.yukonga.miuix.kmp.icon.symbol.BackupData
+import top.yukonga.miuix.kmp.icon.symbol.Widget
 import top.yukonga.miuix.kmp.icon.symbol.Info
 import top.yukonga.miuix.kmp.icon.symbol.Layers
 import top.yukonga.miuix.kmp.icon.symbol.Link
@@ -39,56 +41,29 @@ object SettingIcons {
 
     val layers = SettingIcon({ MiuixIcons.Symbol.Layers.vector() }, { RoundedIcons.Layers }, IconHue.Indigo)
 
-
-
-
-
-
-
     val apps = SettingIcon({ MiuixIcons.Symbol.GridView.vector() }, { RoundedIcons.Apps }, IconHue.Indigo)
 
-
-
-
-
-
-
-
     /** QQ */
-
-
-
-
 
     val tune = SettingIcon({ MiuixIcons.Symbol.Tune.vector() }, { RoundedIcons.Tune }, IconHue.Blue)
 
     /** Trim */
 
-
     val share = SettingIcon({ MiuixIcons.Symbol.Share.vector() }, { RoundedIcons.Share }, IconHue.Blue)
-
 
     val reset = SettingIcon({ MiuixIcons.Symbol.Reset.vector() }, { RoundedIcons.RestartAlt }, IconHue.Orange)
 
-
     val importData = SettingIcon({ MiuixIcons.Symbol.Import.vector() }, { RoundedIcons.FileDownload }, IconHue.Teal)
 
+    val backup = SettingIcon({ MiuixIcons.Symbol.BackupData.vector() }, { RoundedIcons.Layers }, IconHue.Indigo)
 
-
-
-
-
-
+    val widget = SettingIcon({ MiuixIcons.Symbol.Widget.vector() }, { RoundedIcons.Widgets }, IconHue.Purple)
 
     val translate = SettingIcon({ MiuixIcons.Symbol.Translate.vector() }, { RoundedIcons.Translate }, IconHue.Blue)
-
-
 
     val theme = SettingIcon({ MiuixIcons.Symbol.Theme.vector() }, { RoundedIcons.Palette }, IconHue.Pink)
 
     val uiStyle = SettingIcon({ MiuixIcons.Symbol.VerticalSplit.vector() }, { RoundedIcons.DisplaySettings }, IconHue.Indigo)
-
-
 
     val monet = SettingIcon({ MiuixIcons.Symbol.Background.vector() }, { RoundedIcons.Wallpaper }, IconHue.Pink)
 
@@ -106,8 +81,6 @@ object SettingIcons {
 
     val iconStyle = SettingIcon({ MiuixIcons.Symbol.Image.vector() }, { RoundedIcons.Interests }, IconHue.Purple)
 
-
-
     val material = SettingIcon({ MiuixIcons.Symbol.Layers.vector() }, { RoundedIcons.BlurOn }, IconHue.Teal)
 
     val predictiveBack = SettingIcon({ MiuixIcons.Symbol.Back.vector() }, { RoundedIcons.Swipe }, IconHue.Blue)
@@ -115,7 +88,6 @@ object SettingIcons {
     val navTabs = SettingIcon({ MiuixIcons.Symbol.Sidebar.vector() }, { RoundedIcons.Tab }, IconHue.Indigo)
 
     val homeBackground = SettingIcon({ MiuixIcons.Symbol.Image.vector() }, { RoundedIcons.Image }, IconHue.Pink)
-
 
     val navLabels = SettingIcon({ MiuixIcons.Symbol.Rename.vector() }, { RoundedIcons.DriveFileRenameOutline }, IconHue.Blue)
 
@@ -141,17 +113,11 @@ object SettingIcons {
 
     val refreshRate = SettingIcon({ MiuixIcons.Symbol.Stopwatch.vector() }, { RoundedIcons.Speed }, IconHue.Green)
 
-
     val appLog = SettingIcon({ MiuixIcons.Symbol.Notes.vector() }, { RoundedIcons.BugReport }, IconHue.Red)
-
-
-
 
     val autoUpdate = SettingIcon({ MiuixIcons.Symbol.Update.vector() }, { RoundedIcons.SystemUpdate }, IconHue.Green)
 
     val hideLauncher = SettingIcon({ MiuixIcons.Symbol.Hide.vector() }, { RoundedIcons.VisibilityOff }, IconHue.Gray)
-
-
 
     val about = SettingIcon({ MiuixIcons.Symbol.Info.vector() }, { RoundedIcons.Info }, IconHue.Blue)
 
@@ -162,12 +128,5 @@ object SettingIcons {
     val licenses = SettingIcon({ MiuixIcons.Symbol.File.vector() }, { RoundedIcons.Gavel }, IconHue.Gray)
 
     val contributors = SettingIcon({ MiuixIcons.Symbol.Contacts.vector() }, { RoundedIcons.Group }, IconHue.Indigo)
-
-
-
-
-
-
-
 
 }

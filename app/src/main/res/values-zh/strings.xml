@@ -201,7 +201,7 @@
     <string name="nav_labels_all">图标与文字</string>
     <string name="nav_labels_none">仅图标</string>
     <string name="nav_labels_selected">仅选中项显示文字</string>
-    <string name="nav_labels_sub">作用于贴底底栏，悬浮底栏仅显示图标</string>
+    <string name="nav_labels_sub">作用于所有底栏与侧边栏，默认仅显示图标</string>
     <string name="nav_tabs_closed">已关闭的功能</string>
     <string name="nav_tabs_fixed">固定显示，不可关闭</string>
     <string name="nav_tabs_hint">长按拖动调整顺序，关闭开关即从底栏移除。更改在返回主界面后生效。</string>

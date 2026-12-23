@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,10 +31,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -73,6 +76,8 @@ import com.zeroui.template.core.appViewModel
 import com.zeroui.template.data.AppSettings
 import com.zeroui.template.data.DeviceInfo
 import com.zeroui.template.feature.gallery.GallerySection
+import com.zeroui.template.feature.main.MainTab
+import com.zeroui.template.feature.main.ScrollToTopEffect
 import com.zeroui.template.feature.settings.LocalAppController
 import com.zeroui.template.feature.settings.homeTitleText
 import com.zeroui.template.feature.settings.okAccentColor
@@ -80,6 +85,7 @@ import com.zeroui.template.feature.settings.okContainerColor
 import com.zeroui.template.navigation.AppRoute
 import com.zeroui.template.core.vector
 import com.zeroui.kit.components.PullToRefresh
+import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.SnackbarHost
 import top.yukonga.miuix.kmp.basic.SnackbarHostState
 import top.yukonga.miuix.kmp.basic.TooltipBox
@@ -150,11 +156,20 @@ fun HomeScreen(
     CompositionLocalProvider(LocalPageBackground provides homeBackground) {
         val scrollBehavior = rememberTopBarScrollBehavior()
         val topBarBackdrop = rememberTopBarBackdrop()
+        val scope = rememberCoroutineScope()
+        val scrollToTop: suspend () -> Unit = {
+            scrollBehavior.expand()
+            listState.animateScrollToItem(0)
+        }
+        ScrollToTopEffect(MainTab.Home, scrollToTop)
 
         Scaffold(
             topBar = {
                 BlurredTopBar(topBarBackdrop, scrollBehavior) {
                     TopAppBar(
+                        modifier = Modifier.pointerInput(scrollBehavior) {
+                            detectTapGestures { scope.launch { scrollToTop() } }
+                        },
                         color = topBarColor(topBarBackdrop),
                         title = if (editing) {
                             stringResource(R.string.home_edit_title)

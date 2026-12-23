@@ -9,7 +9,7 @@ import com.zeroui.kit.theme.ListDensity
 import com.zeroui.kit.theme.LocalIsDark
 import com.zeroui.kit.theme.TopBarStyle
 import com.zeroui.kit.motion.LocalReducedMotion
-import androidx.compose.animation.AnimatedVisibility
+import com.zeroui.kit.motion.Reveal
 import com.zeroui.kit.components.SwitchPreference
 import com.zeroui.kit.theme.PaletteStyle
 import androidx.compose.foundation.background
@@ -115,7 +115,7 @@ internal fun ThemeSettingsPage(
                             checked = controller.monet,
                             onCheckedChange = { controller.setMonet(it) }
                         )
-                        AnimatedVisibility(visible = controller.monet) {
+                        Reveal(controller.monet) {
                             Column {
                                 val key = controller.monetKeyColor
                                 val names = MonetKeyColors.map { stringResource(it.labelRes) }
@@ -141,7 +141,7 @@ internal fun ThemeSettingsPage(
                                     onCustom = { showCustomColor = true },
                                 )
 
-                                AnimatedVisibility(visible = controller.monetKeyColor != 0) {
+                                Reveal(controller.monetKeyColor != 0) {
                                     DropdownPreference(
                                         title = stringResource(R.string.monet_palette_style),
                                         startAction = { PreferenceIcon(SettingIcons.paletteStyle) },
@@ -158,7 +158,7 @@ internal fun ThemeSettingsPage(
                     }
                 }
 
-                AnimatedVisibility(visible = controller.themeMode != ThemeMode.Light) {
+                Reveal(controller.themeMode != ThemeMode.Light) {
                     SwitchPreference(
                         title = stringResource(R.string.pure_black),
                         startAction = { PreferenceIcon(SettingIcons.pureBlack) },
@@ -185,7 +185,7 @@ internal fun ThemeSettingsPage(
                 }
 
                 val material = isMaterial()
-                if (!material) {
+                Reveal(!material) {
                     DropdownPreference(
                         title = stringResource(R.string.advanced_material),
                         startAction = { PreferenceIcon(SettingIcons.material) },
@@ -196,7 +196,7 @@ internal fun ThemeSettingsPage(
                     )
                 }
 
-                if (!material && isLiquidEnabled()) {
+                Reveal(!material && isLiquidEnabled()) {
                     ArrowPreference(
                         title = stringResource(R.string.glass_intensity),
                         startAction = { PreferenceIcon(SettingIcons.tune) },
@@ -223,7 +223,7 @@ internal fun ThemeSettingsPage(
                     onSelectedIndexChange = { controller.setExtras(extras.copy(listDensity = ListDensity.entries[it])) }
                 )
 
-                if (!material && shaderUsable()) {
+                Reveal(!material && shaderUsable()) {
                     SwitchPreference(
                         title = stringResource(R.string.smooth_corners),
                         startAction = { PreferenceIcon(SettingIcons.smoothCorners) },
@@ -240,7 +240,7 @@ internal fun ThemeSettingsPage(
                     selectedIndex = extras.topBar.ordinal,
                     onSelectedIndexChange = { controller.setExtras(extras.copy(topBar = TopBarStyle.entries[it])) }
                 )
-                if (!material && shaderUsable()) {
+                Reveal(!material && shaderUsable()) {
                     SwitchPreference(
                         title = stringResource(R.string.top_bar_blur),
                         startAction = { PreferenceIcon(SettingIcons.material) },
@@ -257,7 +257,7 @@ internal fun ThemeSettingsPage(
                     onCheckedChange = { controller.setExtras(extras.copy(elasticScroll = it)) }
                 )
 
-                if (!material) {
+                Reveal(!material) {
                     DropdownPreference(
                         title = stringResource(R.string.dialog_position),
                         startAction = { PreferenceIcon(SettingIcons.dialogPosition) },
@@ -298,19 +298,14 @@ internal fun ThemeSettingsPage(
                     summary = stringResource(R.string.nav_tabs_sub),
                     onClick = onNavTabs
                 )
-
-                AnimatedVisibility(
-                    visible = isMaterial() || controller.glassMode == GlassMode.Off || controller.glassMode == GlassMode.Hyper,
-                ) {
-                    DropdownPreference(
-                        title = stringResource(R.string.nav_labels),
-                        startAction = { PreferenceIcon(SettingIcons.navLabels) },
-                        summary = stringResource(R.string.nav_labels_sub),
-                        items = NavLabelMode.entries.map { stringResource(it.labelRes) },
-                        selectedIndex = extras.navLabels.ordinal,
-                        onSelectedIndexChange = { controller.setExtras(extras.copy(navLabels = NavLabelMode.entries[it])) }
-                    )
-                }
+                DropdownPreference(
+                    title = stringResource(R.string.nav_labels),
+                    startAction = { PreferenceIcon(SettingIcons.navLabels) },
+                    summary = stringResource(R.string.nav_labels_sub),
+                    items = NavLabelMode.entries.map { stringResource(it.labelRes) },
+                    selectedIndex = extras.navLabels.ordinal,
+                    onSelectedIndexChange = { controller.setExtras(extras.copy(navLabels = NavLabelMode.entries[it])) }
+                )
                 DropdownPreference(
                     title = stringResource(R.string.wide_nav),
                     startAction = { PreferenceIcon(SettingIcons.wideNav) },

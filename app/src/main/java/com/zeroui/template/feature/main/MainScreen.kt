@@ -3,6 +3,19 @@ package com.zeroui.template.feature.main
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
+import com.zeroui.kit.components.Text
+import com.zeroui.kit.glass.LiquidRailTab
+import com.zeroui.kit.glass.LiquidRailTabs
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -29,7 +42,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -47,18 +59,14 @@ import com.zeroui.kit.glass.LiquidBottomTabs
 import com.zeroui.kit.glass.LocalLiquidBottomTabActive
 import com.zeroui.kit.glass.LocalLiquidIntensity
 import com.zeroui.kit.glass.LocalPageBackground
-import com.zeroui.kit.glass.frostedEdge
-import com.zeroui.kit.glass.frostedGlass
 import com.zeroui.kit.glass.isHyperGlass
 import com.zeroui.kit.glass.isLiquidGlassSupported
 import com.zeroui.kit.glass.liquidSource
 import com.zeroui.kit.glass.rememberBlurBackdrop
 import com.zeroui.kit.glass.rememberLiquidBackdrop
-import com.zeroui.kit.glass.rememberSquircleShape
 import com.zeroui.kit.motion.LocalReducedMotion
 import com.zeroui.kit.theme.GlassMode
 import com.zeroui.kit.theme.LocalGlassMode
-import com.zeroui.kit.theme.ZeroTheme
 import com.zeroui.kit.theme.isMaterial
 import com.zeroui.template.BuildConfig
 import com.zeroui.template.R
@@ -81,15 +89,6 @@ import com.zeroui.template.feature.update.openDownload
 import com.zeroui.template.navigation.AppRoute
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.Badge
-import top.yukonga.miuix.kmp.basic.FloatingNavigationBar
-import top.yukonga.miuix.kmp.basic.FloatingNavigationBarItem
-import top.yukonga.miuix.kmp.basic.FloatingToolbarDefaults
-import top.yukonga.miuix.kmp.basic.NavigationBar
-import top.yukonga.miuix.kmp.basic.NavigationBarDefaults
-import top.yukonga.miuix.kmp.basic.NavigationBarDisplayMode
-import top.yukonga.miuix.kmp.basic.NavigationBarItem
-import top.yukonga.miuix.kmp.basic.NavigationRail
-import top.yukonga.miuix.kmp.basic.NavigationRailItem
 import top.yukonga.miuix.kmp.nav.core.LocalNavTransitionScope
 import top.yukonga.miuix.kmp.nav.transition.NavTransitionScope
 import com.zeroui.kit.glass.blurSource
@@ -108,12 +107,14 @@ import androidx.compose.material3.Text as MaterialText
 
 private val NavBottomPadding = 96.dp
 private val UpdateDot: @Composable () -> Unit = { Badge() }
-private val DockedNavBottomPadding = NavigationBarDefaults.ItemHeight
 private val MaterialNavBottomPadding = 80.dp
 private val RailMinWidth = 600.dp
-private val NavGlassWidth = 200.dp
-private val NavGlassHeight = 56.dp
+private val NavGlassMaxWidth = 380.dp
+private val NavGlassTabWidth = 96.dp
+private const val NavGlassWidthFraction = 0.74f
 private val LiquidNavBottomGap = 28.dp
+private val LiquidRailWidth = 64.dp
+private val LiquidRailLabeledTabHeight = 72.dp
 private val HyperNavHorizontalPadding = 24.dp
 private const val AutoCheckIntervalMs = 6 * 60 * 60 * 1000L
 private const val NavRetreatSpan = 0.6f
@@ -147,7 +148,7 @@ private fun Modifier.retreatWhenCovered(
 }
 
 /**
- * Main frame: tab pager with a docked bar, floating bar, Liquid Glass bar or side rail.
+ * Main frame: tab pager with a capsule bar, HyperOS bar, Liquid Glass bar or side rail.
  *
  * @param isActive True while this page is the top of the navigation stack.
  */
@@ -185,6 +186,13 @@ fun MainScreen(
     val goToTab: (Int) -> Unit = { index ->
         if (index != pagerState.targetPage) pagerScope.launch { pagerState.springAnimateToPage(index) }
     }
+    val selectTab: (Int) -> Unit = { index ->
+        if (index == pagerState.targetPage) {
+            visibleTabs.getOrNull(index)?.let(TabScrollRequests::request)
+        } else {
+            goToTab(index)
+        }
+    }
 
     var showExit by remember { mutableStateOf(false) }
     var availableUpdate by remember { mutableStateOf<AvailableUpdate?>(null) }
@@ -211,12 +219,10 @@ fun MainScreen(
     val glassMode = LocalGlassMode.current
     val liquid = glassMode == GlassMode.Liquid && isLiquidGlassSupported()
     val hyper = isHyperGlass()
-    val docked = glassMode == GlassMode.Off
     val backdrop = if (liquid) null else rememberBlurBackdrop()
     val liquidBackdrop = rememberLiquidBackdrop()
     val intensity = LocalLiquidIntensity.current
     val selectedTabProvider = remember(pagerState) { { pagerState.targetPage } }
-    val navShape = rememberSquircleShape(FloatingToolbarDefaults.CornerRadius)
 
     BackHandler(enabled = isActive) {
         if (tab != MainTab.Home) goToTab(visibleTabs.indexOf(MainTab.Home)) else showExit = true
@@ -250,52 +256,23 @@ fun MainScreen(
         }
     }
 
+    val showsDot: (MainTab) -> Boolean = { entry -> entry == MainTab.Home && availableUpdate != null }
     val tabBadge: (MainTab) -> (@Composable () -> Unit)? = { entry ->
-        if (entry == MainTab.Home && availableUpdate != null) UpdateDot else null
+        if (showsDot(entry)) UpdateDot else null
     }
     val navLabels = LocalAppearanceExtras.current.navLabels
     val railAllowed = LocalAppearanceExtras.current.wideNav == WideNav.Rail
 
-    val floatingBar: @Composable () -> Unit = {
-        FloatingNavigationBar(
-            color = if (backdrop != null) Color.Transparent else MiuixTheme.colorScheme.surfaceContainer,
-            modifier = Modifier
-                .frostedGlass(
-                    backdrop = backdrop,
-                    shape = navShape,
-                    tint = MiuixTheme.colorScheme.surfaceContainer.copy(alpha = 0.6f),
-                )
-                .frostedEdge(backdrop, navShape, ZeroTheme.isDark),
-        ) {
-            visibleTabs.forEach { entry ->
-                FloatingNavigationBarItem(
-                    selected = tab == entry,
-                    onClick = { goToTab(visibleTabs.indexOf(entry)) },
-                    icon = mainTabIcon(entry),
-                    label = stringResource(entry.labelRes),
-                    badge = tabBadge(entry),
-                )
-            }
-        }
-    }
-    val dockedBar: @Composable () -> Unit = {
-        NavigationBar(
-            mode = when (navLabels) {
-                NavLabelMode.IconAndText -> NavigationBarDisplayMode.IconAndText
-                NavLabelMode.SelectedOnly -> NavigationBarDisplayMode.IconWithSelectedLabel
-                NavLabelMode.IconOnly -> NavigationBarDisplayMode.IconOnly
-            },
-        ) {
-            visibleTabs.forEach { entry ->
-                NavigationBarItem(
-                    selected = tab == entry,
-                    onClick = { goToTab(visibleTabs.indexOf(entry)) },
-                    icon = mainTabIcon(entry),
-                    label = stringResource(entry.labelRes),
-                    badge = tabBadge(entry),
-                )
-            }
-        }
+    val capsuleBar: @Composable () -> Unit = {
+        CapsuleTabBar(
+            tabs = visibleTabs,
+            selected = tab,
+            position = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
+            onSelect = selectTab,
+            showsDot = showsDot,
+            showLabels = navLabels != NavLabelMode.IconOnly,
+            backdrop = backdrop,
+        )
     }
     val navItems = visibleTabs.map { NavBarItem(stringResource(it.labelRes), mainTabIcon(it)) }
     val navBadge: (Int) -> (@Composable () -> Unit)? = { index -> visibleTabs.getOrNull(index)?.let(tabBadge) }
@@ -303,7 +280,7 @@ fun MainScreen(
         HyperNavigationBar(
             items = navItems,
             selectedIndex = visibleTabs.indexOf(tab),
-            onSelect = goToTab,
+            onSelect = selectTab,
             backdrop = backdrop,
             modifier = Modifier.fillMaxWidth().padding(horizontal = HyperNavHorizontalPadding),
             showLabels = navLabels != NavLabelMode.IconOnly,
@@ -314,27 +291,49 @@ fun MainScreen(
         HyperNavigationRail(
             items = navItems,
             selectedIndex = visibleTabs.indexOf(tab),
-            onSelect = goToTab,
+            onSelect = selectTab,
             backdrop = backdrop,
             badge = navBadge,
         )
     }
-    val rail: @Composable () -> Unit = {
-        NavigationRail {
-            visibleTabs.forEach { entry ->
-                NavigationRailItem(
-                    selected = tab == entry,
-                    onClick = { goToTab(visibleTabs.indexOf(entry)) },
-                    icon = mainTabIcon(entry),
-                    label = stringResource(entry.labelRes),
-                    badge = tabBadge(entry),
-                )
-            }
+    val capsuleRail: @Composable () -> Unit = {
+        CapsuleTabRail(
+            tabs = visibleTabs,
+            selected = tab,
+            position = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
+            onSelect = selectTab,
+            showsDot = showsDot,
+            showLabels = navLabels != NavLabelMode.IconOnly,
+            backdrop = backdrop,
+        )
+    }
+    val liquidIconColor = MiuixTheme.colorScheme.onSurfaceContainer
+    val liquidTabContent: @Composable (MainTab) -> Unit = { entry ->
+        val active = LocalLiquidBottomTabActive.current
+        val tint = if (active) liquidIconColor else liquidIconColor.copy(alpha = 0.4f)
+        val label = stringResource(entry.labelRes)
+        val showLabel = navLabels == NavLabelMode.IconAndText || (navLabels == NavLabelMode.SelectedOnly && entry == tab)
+        Icon(
+            imageVector = mainTabIcon(entry),
+            contentDescription = label,
+            tint = tint,
+            modifier = Modifier.size(if (showLabel) 24.dp else 27.dp),
+        )
+        if (showLabel) {
+            Text(
+                text = label,
+                color = tint,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.clearAndSetSemantics {},
+            )
         }
     }
     val materialIcon: @Composable (MainTab) -> Unit = { entry ->
         MaterialBadgedBox(
-            badge = { if (entry == MainTab.Home && availableUpdate != null) MaterialBadge() },
+            badge = { if (showsDot(entry)) MaterialBadge() },
         ) {
             MaterialIcon(imageVector = mainTabIcon(entry), contentDescription = null)
         }
@@ -344,7 +343,7 @@ fun MainScreen(
             visibleTabs.forEach { entry ->
                 MaterialNavigationBarItem(
                     selected = tab == entry,
-                    onClick = { goToTab(visibleTabs.indexOf(entry)) },
+                    onClick = { selectTab(visibleTabs.indexOf(entry)) },
                     icon = { materialIcon(entry) },
                     label = if (navLabels == NavLabelMode.IconOnly) {
                         null
@@ -361,9 +360,14 @@ fun MainScreen(
             visibleTabs.forEach { entry ->
                 MaterialNavigationRailItem(
                     selected = tab == entry,
-                    onClick = { goToTab(visibleTabs.indexOf(entry)) },
+                    onClick = { selectTab(visibleTabs.indexOf(entry)) },
                     icon = { materialIcon(entry) },
-                    label = { MaterialText(stringResource(entry.labelRes)) },
+                    label = if (navLabels == NavLabelMode.IconOnly) {
+                        null
+                    } else {
+                        { MaterialText(stringResource(entry.labelRes)) }
+                    },
+                    alwaysShowLabel = navLabels == NavLabelMode.IconAndText,
                 )
             }
         }
@@ -377,6 +381,7 @@ fun MainScreen(
         ?.takeIf { LocalAppearanceExtras.current.bgScope == BackgroundScope.All }
     CompositionLocalProvider(LocalPageBackground provides pageBackground) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize().background(background)) {
+            val liquidWidth = minOf(maxWidth * NavGlassWidthFraction, NavGlassMaxWidth, NavGlassTabWidth * visibleTabs.size)
             when {
                 maxWidth >= RailMinWidth && railAllowed && hyper -> Box(modifier = Modifier.fillMaxSize()) {
                     Box(
@@ -391,11 +396,54 @@ fun MainScreen(
                         hyperRail()
                     }
                 }
-                maxWidth >= RailMinWidth && railAllowed -> Row(modifier = Modifier.fillMaxSize()) {
-                    Box(modifier = Modifier.retreatWhenCovered(navTransition, NavEdge.Start, reducedMotion)) {
-                        if (material) materialRail() else rail()
-                    }
+                maxWidth >= RailMinWidth && railAllowed && material -> Row(modifier = Modifier.fillMaxSize()) {
+                    Box(modifier = Modifier.retreatWhenCovered(navTransition, NavEdge.Start, reducedMotion)) { materialRail() }
                     Box(modifier = Modifier.weight(1f).fillMaxHeight()) { tabs(0.dp) }
+                }
+                maxWidth >= RailMinWidth && railAllowed && liquid && liquidBackdrop != null -> Box(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .liquidSource(liquidBackdrop)
+                            .padding(start = LiquidRailWidth + CapsuleRailGap * 2),
+                    ) {
+                        tabs(0.dp)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
+                            .padding(start = CapsuleRailGap)
+                            .retreatWhenCovered(navTransition, NavEdge.Start, reducedMotion),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        val tabHeight = if (navLabels == NavLabelMode.IconOnly) LiquidRailWidth else LiquidRailLabeledTabHeight
+                        LiquidRailTabs(
+                            selectedTabIndex = selectedTabProvider,
+                            onTabSelected = goToTab,
+                            backdrop = liquidBackdrop,
+                            tabsCount = visibleTabs.size,
+                            modifier = Modifier.height(tabHeight * visibleTabs.size + 8.dp),
+                            railWidth = LiquidRailWidth,
+                            intensity = intensity,
+                        ) {
+                            visibleTabs.forEach { entry ->
+                                LiquidRailTab(onClick = { selectTab(visibleTabs.indexOf(entry)) }) {
+                                    liquidTabContent(entry)
+                                }
+                            }
+                        }
+                    }
+                }
+                maxWidth >= RailMinWidth && railAllowed -> Box(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .then(if (backdrop != null) Modifier.blurSource(backdrop) else Modifier),
+                    ) {
+                        Box(modifier = Modifier.fillMaxSize().padding(start = CapsuleRailContentPadding)) { tabs(0.dp) }
+                    }
+                    Box(modifier = Modifier.retreatWhenCovered(navTransition, NavEdge.Start, reducedMotion)) { capsuleRail() }
                 }
                 material -> Box(modifier = Modifier.fillMaxSize()) {
                     tabs(MaterialNavBottomPadding)
@@ -404,7 +452,7 @@ fun MainScreen(
                     }
                 }
                 liquid && liquidBackdrop != null -> Box(modifier = Modifier.fillMaxSize()) {
-                    Box(modifier = Modifier.fillMaxSize().liquidSource(liquidBackdrop)) { tabs(NavBottomPadding) }
+                    Box(modifier = Modifier.fillMaxSize().liquidSource(liquidBackdrop)) { tabs(CapsuleBarHeight + LiquidNavBottomGap + 16.dp) }
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
@@ -416,20 +464,13 @@ fun MainScreen(
                             onTabSelected = goToTab,
                             backdrop = liquidBackdrop,
                             tabsCount = visibleTabs.size,
-                            modifier = Modifier.width(NavGlassWidth),
-                            barHeight = NavGlassHeight,
+                            modifier = Modifier.width(liquidWidth),
+                            barHeight = CapsuleBarHeight,
                             intensity = intensity,
                         ) {
-                            val iconColor = MiuixTheme.colorScheme.onSurfaceContainer
                             visibleTabs.forEach { entry ->
-                                LiquidBottomTab(onClick = { goToTab(visibleTabs.indexOf(entry)) }) {
-                                    val active = LocalLiquidBottomTabActive.current
-                                    Icon(
-                                        imageVector = mainTabIcon(entry),
-                                        contentDescription = stringResource(entry.labelRes),
-                                        tint = if (active) iconColor else iconColor.copy(alpha = 0.4f),
-                                        modifier = Modifier.size(28.dp),
-                                    )
+                                LiquidBottomTab(onClick = { selectTab(visibleTabs.indexOf(entry)) }) {
+                                    liquidTabContent(entry)
                                 }
                             }
                         }
@@ -441,14 +482,15 @@ fun MainScreen(
                             .fillMaxSize()
                             .then(if (backdrop != null) Modifier.blurSource(backdrop) else Modifier),
                     ) {
-                        tabs(if (docked) DockedNavBottomPadding else NavBottomPadding)
+                        tabs(if (hyper) NavBottomPadding else CapsuleContentPadding)
                     }
-                    Box(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(bottomRetreat)) {
-                        when {
-                            docked -> dockedBar()
-                            hyper -> hyperBar()
-                            else -> floatingBar()
-                        }
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .retreatWhenCovered(navTransition, NavEdge.Bottom, reducedMotion, CapsuleBarGap),
+                    ) {
+                        if (hyper) hyperBar() else capsuleBar()
                     }
                 }
             }

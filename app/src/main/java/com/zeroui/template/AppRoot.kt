@@ -1,13 +1,17 @@
 package com.zeroui.template
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zeroui.kit.components.ZeroPageFrame
+import com.zeroui.kit.components.readablePadding
 import com.zeroui.kit.motion.ZeroMotion
 import com.zeroui.kit.navigation.PageTransition
 import com.zeroui.kit.navigation.ZeroNavHost
@@ -125,6 +129,7 @@ private fun SettingsPage(
         onBack = { controller.pop() },
         bottomInset = 96.dp,
         snackbarHost = { if (snackbar != null) SnackbarHost(snackbar) },
-        content = content,
-    )
+    ) { padding ->
+        BoxWithConstraints(Modifier.fillMaxSize()) { content(readablePadding(padding, maxWidth)) }
+    }
 }

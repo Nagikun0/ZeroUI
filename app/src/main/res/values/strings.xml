@@ -202,7 +202,7 @@
     <string name="nav_labels_all">Icons and labels</string>
     <string name="nav_labels_none">Icons only</string>
     <string name="nav_labels_selected">Selected label only</string>
-    <string name="nav_labels_sub">Applies to the docked navigation bar; the floating bar shows icons only</string>
+    <string name="nav_labels_sub">Shown on every tab bar and side rail; icons only by default</string>
     <string name="nav_tabs_closed">Hidden</string>
     <string name="nav_tabs_fixed">Always shown</string>
     <string name="nav_tabs_hint">Long-press and drag to reorder. Turn off a switch to remove the item from the navigation bar. Changes take effect after returning to the main screen.</string>

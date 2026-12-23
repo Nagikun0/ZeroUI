@@ -17,7 +17,7 @@
 | `theme` | `ZeroTheme`、`ThemeSettings`、语义颜色和字体 |
 | `components` | 文本、按钮、卡片、列表行、输入、窗口、页面、图标和拖动排序 |
 | `navigation` | `ZeroNavHost`、`page`、`pushUnique`、`DeferUntilSettled` |
-| `motion` | 转场与动效减弱 |
+| `motion` | 转场、显隐与淡入辅助、动效减弱 |
 | `glass` | 模糊、液态玻璃控件、HyperOS 4 玻璃（`OverlayHost`、导航栏与侧边栏）和页面背景 |
 | `effect` | 流动背景和涟漪着色器 |
 

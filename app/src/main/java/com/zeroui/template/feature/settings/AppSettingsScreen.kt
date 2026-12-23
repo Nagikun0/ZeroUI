@@ -60,12 +60,14 @@ import com.zeroui.kit.components.PreferenceIcon
 import com.zeroui.kit.components.SectionTitle
 import com.zeroui.kit.components.SettingIcons
 import com.zeroui.kit.components.SwitchPreference
+import com.zeroui.kit.components.fastItemPlacement
 import com.zeroui.kit.components.Text
 import com.zeroui.kit.effect.BgEffectBackground
 import com.zeroui.kit.glass.LiquidSlider
 import com.zeroui.kit.glass.liquidGlass
 import com.zeroui.kit.glass.liquidSource
 import com.zeroui.kit.glass.rememberLiquidBackdrop
+import com.zeroui.kit.motion.delayedFadeIn
 import com.zeroui.template.BuildConfig
 import com.zeroui.template.R
 import com.zeroui.template.data.AvailableUpdate
@@ -571,16 +573,18 @@ fun LicensesPage(pad: PaddingValues) {
         item { SectionTitle(stringResource(R.string.dependencies_title)) }
         val loaded = libraries
         if (loaded == null) {
-            item {
+            item(key = "loading") {
                 Text(
                     text = stringResource(R.string.loading),
-                    modifier = Modifier.padding(16.dp),
+                    modifier = fastItemPlacement().delayedFadeIn().padding(16.dp),
                     fontSize = 14.sp,
                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
         } else {
-            items(loaded, key = { it.uniqueId }) { library -> LicenseCard(library) }
+            items(loaded, key = { it.uniqueId }) { library ->
+                Box(fastItemPlacement()) { LicenseCard(library) }
+            }
         }
     }
 }

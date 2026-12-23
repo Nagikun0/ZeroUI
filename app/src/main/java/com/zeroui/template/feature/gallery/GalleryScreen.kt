@@ -58,15 +58,20 @@ import com.zeroui.kit.components.ZeroPage
 import com.zeroui.kit.navigation.DeferUntilSettled
 import com.zeroui.kit.theme.ZeroTheme
 import com.zeroui.template.R
+import com.zeroui.template.feature.main.MainTab
+import com.zeroui.template.feature.main.ScrollToTopEffect
 import com.zeroui.template.navigation.AppRoute
 import kotlinx.coroutines.launch
 
 /** Components tab listing the gallery sections. */
 @Composable
 fun GalleryScreen(bottomInset: Dp, onNavigate: (AppRoute) -> Unit) {
+    var topRequests by remember { mutableIntStateOf(0) }
+    ScrollToTopEffect(MainTab.Components) { topRequests++ }
     ZeroPage(
         title = stringResource(R.string.tab_components),
         bottomInset = bottomInset,
+        topRequests = topRequests,
     ) {
         item {
             ListCard(DemoCardModifier) {

@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zeroui.kit.motion.Reveal
 import com.zeroui.template.R
 import com.zeroui.template.data.AppearanceCode
 import com.zeroui.template.core.vector
@@ -442,7 +443,7 @@ internal fun ApplyAppearanceDialog(show: Boolean, onDismiss: () -> Unit, onApply
                 lineLimits = TextFieldLineLimits.SingleLine,
                 modifier = Modifier.fillMaxWidth(),
             )
-            if (invalid) {
+            Reveal(invalid) {
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.apply_appearance_invalid),

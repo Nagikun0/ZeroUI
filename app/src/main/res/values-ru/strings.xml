@@ -201,7 +201,7 @@
     <string name="nav_labels_all">Значок и текст</string>
     <string name="nav_labels_none">Только значок</string>
     <string name="nav_labels_selected">Текст только у выбранного</string>
-    <string name="nav_labels_sub">Подписи нижней панели навигации</string>
+    <string name="nav_labels_sub">Для всех панелей и боковых панелей; по умолчанию только значки</string>
     <string name="nav_tabs_closed">Скрытые</string>
     <string name="nav_tabs_fixed">Отображается всегда</string>
     <string name="nav_tabs_hint">Удерживайте и перетаскивайте, чтобы изменить порядок. Выключите переключатель, чтобы убрать раздел с панели. Изменения применяются после возврата на главный экран.</string>

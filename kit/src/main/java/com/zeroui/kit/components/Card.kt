@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import com.zeroui.kit.glass.CardGlass
 import com.zeroui.kit.glass.LocalCardGlass
 import com.zeroui.kit.glass.LocalGlassWindow
+import com.zeroui.kit.glass.LocalLiquidWindow
 import com.zeroui.kit.glass.LocalLiquidIntensity
 import com.zeroui.kit.glass.frostedGlass
 import com.zeroui.kit.glass.hyperGlassShape
@@ -131,8 +132,13 @@ fun Card(
     }
     val glassWindow = LocalGlassWindow.current
     val defaults = if (glassWindow) GlassCardDefaults.colors() else CardDefaults.defaultColors()
+    val liquidWindow = LocalLiquidWindow.current
     val colors = CardDefaults.defaultColors(
-        color = if (defaultColor) defaults.color else color,
+        color = when {
+            !defaultColor -> color
+            liquidWindow -> defaults.color.copy(alpha = LiquidWindowCardAlpha)
+            else -> defaults.color
+        },
         contentColor = if (contentColor == Color.Unspecified) defaults.contentColor else contentColor,
     )
     val radius = if (glassWindow && cornerRadius == CardDefaults.CornerRadius) {
@@ -534,3 +540,6 @@ private fun rememberSliceShape(position: SlicePosition, radius: Dp): Shape {
 enum class PressFeedback { None, Sink, Tilt }
 
 internal fun PressFeedback.toMiuix(): PressFeedbackType = PressFeedbackType.valueOf(name)
+
+/** Card opacity inside a Liquid Glass window. */
+private const val LiquidWindowCardAlpha = 0.55f
