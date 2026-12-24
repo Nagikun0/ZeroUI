@@ -116,6 +116,8 @@ bash tools/ci.sh
 ## 采用 ZeroUI 的项目
 
 - [CZero](https://github.com/Nagikun0/CZero)
+- [Campfire](https://github.com/Nagikun0/Campfire)
+- [JMComicCu](https://github.com/Nagikun0/JMComicCu)
 
 ## 致谢
 

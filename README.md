@@ -116,6 +116,8 @@ To compare cold start and frame timing with and without the profile (on an emula
 ## Projects using ZeroUI
 
 - [CZero](https://github.com/Nagikun0/CZero)
+- [Campfire](https://github.com/Nagikun0/Campfire)
+- [JMComicCu](https://github.com/Nagikun0/JMComicCu)
 
 ## Credits
 
