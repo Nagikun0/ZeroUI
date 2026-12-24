@@ -115,7 +115,7 @@ bash tools/ci.sh
 
 ## 采用 ZeroUI 的项目
 
-- [CZero](https://github.com/Xocio/CZero)
+- [CZero](https://github.com/Nagikun0/CZero)
 
 ## 致谢
 

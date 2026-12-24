@@ -115,7 +115,7 @@ To compare cold start and frame timing with and without the profile (on an emula
 
 ## Projects using ZeroUI
 
-- [CZero](https://github.com/Xocio/CZero)
+- [CZero](https://github.com/Nagikun0/CZero)
 
 ## Credits
 

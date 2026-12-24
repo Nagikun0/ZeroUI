@@ -90,7 +90,7 @@ import com.zeroui.kit.components.PressFeedback
 import kotlin.math.roundToInt
 
 /** Repository used for update checks and the source link. */
-const val AppRepository = "Xocio/ZeroUI"
+const val AppRepository = "Nagikun0/ZeroUI"
 
 private val GlassIntensityRange = 0.25f..2f
 
@@ -487,7 +487,7 @@ fun AboutPage(
 private data class Contributor(val name: String, val roleRes: Int, val url: String)
 
 private val Contributors = listOf(
-    Contributor("Xocio", R.string.contributor_role_author, "https://github.com/Xocio"),
+    Contributor("Nagi", R.string.contributor_role_author, "https://github.com/Nagikun0"),
 )
 
 /** Contributor list. */
